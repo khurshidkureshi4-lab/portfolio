@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khurshid Quraishi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #c8a96e;
+    --accent2: #e63946;
+    --text: #e8e0d5;
+    --muted: #5a5a5a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 60px 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 60px;
+    width: 80px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .logo { display: flex; flex-direction: column; }
+
+  .logo-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    letter-spacing: 0.08em;
+    line-height: 0.9;
+    color: var(--text);
+  }
+
+  .logo-amp { color: var(--accent); }
+
+  .logo-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .logo-insta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .ig-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+
+  .logo-insta a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,169,110,0.4);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .logo-insta:hover a,
+  .logo-insta:hover .ig-icon { color: #fff; border-color: #fff; }
+
+  .logo-formerly {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+
+  .header-right { text-align: right; }
+
+  .header-right p {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+  }
+
+  .header-right span { color: var(--accent); font-style: normal; }
+
+  /* INTRO BAR */
+  .intro-bar {
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .intro-bar .count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .intro-bar .label {
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  .intro-bar .divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+    margin: 0 10px;
+  }
+
+  /* FILMSTRIP */
+  .filmstrip {
+    height: 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 40px;
+    overflow: hidden;
+  }
+
+  .filmstrip-hole {
+    width: 12px;
+    height: 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 40px;
+    columns: 3;
+    column-gap: 16px;
+  }
+
+  @media (max-width: 1000px) { .gallery { columns: 2; } }
+  @media (max-width: 600px)  { .gallery { columns: 1; padding: 20px; } }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    display: block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: grayscale(15%) contrast(1.05);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.04);
+    filter: grayscale(0%) contrast(1.1);
+  }
+
+  .gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 40%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+  }
+
+  .gallery-item:hover .overlay { opacity: 1; }
+
+  .overlay-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .overlay-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .corner-mark {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gallery-item:hover .corner-mark { opacity: 1; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,5,5,0.97);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox.active { opacity: 1; pointer-events: all; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.93);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .lightbox.active .lightbox-inner { transform: scale(1); }
+
+  .lightbox-img {
+    max-width: 85vw;
+    max-height: 85vh;
+    object-fit: contain;
+    display: block;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 0 1px rgba(200,169,110,0.15);
+  }
+
+  .lightbox-info {
+    position: absolute;
+    bottom: -48px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lightbox-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+
+  .lightbox-counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .lb-close {
+    position: fixed;
+    top: 28px;
+    right: 36px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: rgba(17,17,17,0.8);
+    transition: border-color 0.2s, background 0.2s;
+    z-index: 10000;
+  }
+
+  .lb-close:hover { border-color: var(--accent); background: rgba(200,169,110,0.1); }
+  .lb-close svg { width: 18px; height: 18px; stroke: var(--text); }
+
+  .lb-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: rgba(17,17,17,0.8);
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    z-index: 10000;
+  }
+
+  .lb-nav:hover { border-color: var(--accent); background: rgba(200,169,110,0.1); transform: translateY(-50%) scale(1.05); }
+  .lb-prev { left: 24px; }
+  .lb-next { right: 24px; }
+  .lb-nav svg { width: 20px; height: 20px; stroke: var(--text); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .foot-left { display: flex; flex-direction: column; gap: 4px; }
+
+  .foot-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .foot-formerly {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .foot-right { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+
+  .foot-insta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .foot-insta .ig-icon { width: 15px; height: 15px; color: var(--accent); transition: color 0.2s; }
+  .foot-insta:hover, .foot-insta:hover .ig-icon { color: #fff; }
+
+  .foot-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    header { flex-direction: column; align-items: flex-start; gap: 20px; padding: 30px; }
+    .header-right { text-align: left; }
+    footer { flex-direction: column; gap: 20px; align-items: flex-start; padding: 30px; }
+    .foot-right { align-items: flex-start; }
+    .intro-bar { padding: 16px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-main">Khurshid <span class="logo-amp">Quraishi</span></div>
+    <div class="logo-sub">Self-Taught Graphic Designer &nbsp;·&nbsp; India</div>
+    <div class="logo-insta">
+      <svg class="ig-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+      <a href="https://instagram.com/bykhurshid__" target="_blank" rel="noopener">@bykhurshid__</a>
+    </div>
+    <div class="logo-formerly">formerly Paper &amp; Frame</div>
+  </div>
+  <div class="header-right">
+    <p>Fan-made poster art <span>&amp;</span> editorial design<br>
+    Reimagining cinema, manga <span>&amp;</span> culture<br>
+    — entirely self-taught, from India</p>
+  </div>
+</header>
+
+<div class="intro-bar">
+  <div class="count">15</div>
+  <div class="label">Selected<br>Works</div>
+  <div class="divider"></div>
+  <div class="label">Click any poster<br>to preview</div>
+</div>
+
+<div class="filmstrip" id="filmstrip"></div>
+<div class="gallery" id="gallery"></div>
+<div class="filmstrip" id="filmstrip2"></div>
+
+<footer>
+  <div class="foot-left">
+    <div class="foot-logo">Khurshid <span style="color:var(--accent)">Quraishi</span></div>
+    <div class="foot-formerly">formerly Paper &amp; Frame</div>
+  </div>
+  <div class="foot-right">
+    <a href="https://instagram.com/bykhurshid__" target="_blank" rel="noopener" class="foot-insta">
+      <svg class="ig-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+      @bykhurshid__
+    </a>
+    <div class="foot-note">Self-Taught Graphic Designer &nbsp;·&nbsp; India &nbsp;·&nbsp; All works are fan-made</div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lbImg" src="" alt="">
+    <div class="lightbox-info">
+      <div class="lightbox-title" id="lbTitle"></div>
+      <div class="lightbox-counter" id="lbCounter"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const works = [
+  { src: '7_32x_3x.jpg',    title: 'Se7en',               tag: 'Film Poster' },
+  { src: 'akira_3x.jpg',    title: 'Akira',               tag: 'Anime Art' },
+  { src: 'django_3x.jpg',   title: 'Django Unchained',    tag: 'Film Poster' },
+  { src: 'dune_3x.jpg',     title: 'Dune',                tag: 'Film Poster' },
+  { src: 'hamlet_3x.jpg',   title: 'Hamlet',              tag: 'Literary Art' },
+  { src: 'hateful_3x.jpg',  title: 'The Hateful Eight',   tag: 'Film Poster' },
+  { src: 'here_3x.jpg',     title: 'Hereditary',          tag: 'Film Poster' },
+  { src: 'kill_bill_3x.jpg',title: 'Kill Bill',           tag: 'Film Poster' },
+  { src: 'light_3x.jpg',    title: 'The Lighthouse',      tag: 'Film Poster' },
+  { src: 'maiin_3x.jpg',    title: 'Vagabond — Musashi',  tag: 'Manga Art' },
+  { src: 'mj_3x.jpg',       title: 'Michael Jackson',     tag: 'Music Tribute' },
+  { src: 'mushashi_3x.jpg', title: 'Vagabond',            tag: 'Manga Art' },
+  { src: 'pridde_3x.jpg',   title: 'Samurai Pride',       tag: 'Digital Art' },
+  { src: 'pulp_3x.jpg',     title: 'Pulp Fiction',        tag: 'Film Poster' },
+  { src: 'Star_wars_3x.jpg',title: 'Star Wars',           tag: 'Film Poster' },
+];
+
+function buildFilmstrip(id) {
+  const el = document.getElementById(id);
+  for (let i = 0; i < 80; i++) {
+    const hole = document.createElement('div');
+    hole.className = 'filmstrip-hole';
+    el.appendChild(hole);
+  }
+}
+buildFilmstrip('filmstrip');
+buildFilmstrip('filmstrip2');
+
+const gallery = document.getElementById('gallery');
+works.forEach((work, i) => {
+  const item = document.createElement('div');
+  item.className = 'gallery-item';
+  item.style.animationDelay = `${i * 0.05}s`;
+  item.innerHTML = `
+    <img src="${work.src}" alt="${work.title}" loading="lazy">
+    <div class="overlay">
+      <div>
+        <div class="overlay-title">${work.title}</div>
+        <div class="overlay-tag">${work.tag}</div>
+      </div>
+    </div>
+    <div class="corner-mark"></div>
+  `;
+  item.addEventListener('click', () => openLightbox(i));
+  gallery.appendChild(item);
+});
+
+let currentIndex = 0;
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbTitle = document.getElementById('lbTitle');
+const lbCounter = document.getElementById('lbCounter');
+
+function openLightbox(i) {
+  currentIndex = i;
+  updateLightbox();
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function updateLightbox() {
+  const work = works[currentIndex];
+  lbImg.style.opacity = '0';
+  lbImg.style.transition = 'opacity 0.2s';
+  setTimeout(() => {
+    lbImg.src = work.src;
+    lbImg.alt = work.title;
+    lbTitle.textContent = work.title;
+    lbCounter.textContent = `${String(currentIndex + 1).padStart(2,'0')} / ${String(works.length).padStart(2,'0')}`;
+    lbImg.style.opacity = '1';
+  }, 150);
+}
+
+function navigate(dir) {
+  currentIndex = (currentIndex + dir + works.length) % works.length;
+  updateLightbox();
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => navigate(-1));
+document.getElementById('lbNext').addEventListener('click', () => navigate(1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigate(-1);
+  if (e.key === 'ArrowRight') navigate(1);
+});
+
+let touchStartX = 0;
+lb.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+lb.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+});
+</script>
+</body>
+</html>
